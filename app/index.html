@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="fa-IR" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>صبا لایو پروف — پرو مجازی با دوربین زنده</title>
+  <meta name="description" content="لباس، عینک، کلاه و شال را با دوربین گوشی روی خودت ببین. پردازش کاملاً روی دستگاه انجام می‌شود.">
+  <meta name="theme-color" content="#8e24aa">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/img/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="./assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="./assets/css/tryon.css">
+  <style>
+    /* استایل مخصوص صفحه فرود اپلیکیشن */
+    :root {
+      --ink: #1b1620;
+      --muted: #6b6472;
+      --line: #ece5f2;
+      --brand: #8e24aa;
+      --brand-2: #4fc3f7;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+      color: var(--ink);
+      background: #fdfbff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 18px 70px;
+    }
+
+    /* سرصفحه برند */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 26px 24px;
+      background: linear-gradient(135deg, #4fc3f7 0%, #8e24aa 58%, #e040fb 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      inset-inline-start: -60px;
+      inset-block-start: -90px;
+    }
+
+    .hero__icon {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      box-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.55);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero__text { position: relative; z-index: 1; }
+
+    .hero h1 {
+      margin: 0 0 4px;
+      font-size: 25px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.92;
+      line-height: 1.9;
+    }
+
+    .hero__actions {
+      margin-inline-start: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill {
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+    }
+
+    .pill--solid {
+      background: #fff;
+      color: var(--brand);
+      border-color: #fff;
+    }
+
+    /* بخش‌ها */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 30px 0 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .section-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .filter.is-active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* شبکه لباس‌ها */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+      gap: 14px;
+    }
+
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      padding: 10px;
+      text-align: start;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item:hover,
+    .item:focus-visible {
+      transform: translateY(-3px);
+      border-color: #dcc6ea;
+      box-shadow: 0 18px 34px -22px rgba(142, 36, 170, 0.85);
+    }
+
+    .item__media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fbf7fe, #f3ecf9);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .item__media img {
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+    }
+
+    .item__zone {
+      position: absolute;
+      inset-block-start: 8px;
+      inset-inline-start: 8px;
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--brand);
+      border: 1px solid #f0e3f7;
+    }
+
+    .item__name {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .item__cta {
+      font-size: 11px;
+      color: var(--brand);
+    }
+
+    /* کارت بارگذاری لباس شخصی */
+    .item--own .item__media--own {
+      background: linear-gradient(180deg, #f3f9ff, #efe7f8);
+      color: var(--brand);
+      border: 1px dashed #d9c7e8;
+    }
+
+    .item--own .item__name { color: var(--brand); }
+
+    /* بخش ویژگی‌ها */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .feature {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      padding: 14px 16px;
+    }
+
+    .feature strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .feature span {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .note {
+      margin-top: 26px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f7f2fc;
+      border: 1px solid #ece0f5;
+      font-size: 12px;
+      color: #574a61;
+      line-height: 2;
+    }
+
+    .lang {
+      position: fixed;
+      inset-block-start: 14px;
+      inset-inline-end: 14px;
+      z-index: 20;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 99px;
+      width: 44px;
+      height: 32px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 22px 18px; }
+      .hero h1 { font-size: 21px; }
+      .hero__actions { margin-inline-start: 0; width: 100%; }
+      .grid { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<button class="lang" id="lang" type="button" aria-label="تغییر زبان">EN</button>
+
+<div class="wrap">
+
+  <header class="hero">
+    <img class="hero__icon" src="./assets/img/icon-192.png" alt="صبا لایو پروف">
+    <div class="hero__text">
+      <h1 id="hero-title">صبا لایو پروف</h1>
+      <p id="hero-sub">لباس را با دوربین گوشی روی خودت ببین — قبل از خرید.<br>پردازش کاملاً روی دستگاه، بدون ارسال هیچ عکسی.</p>
+    </div>
+    <div class="hero__actions">
+      <button class="pill pill--solid" id="install" type="button" hidden>نصب اپلیکیشن</button>
+      <button class="pill" id="start-random" type="button">شروع سریع</button>
+    </div>
+  </header>
+
+  <div class="section-head">
+    <div>
+      <h2>کتابخانه لباس</h2>
+      <span>یک لباس انتخاب کن تا دوربین باز شود</span>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter is-active" data-audience="all" type="button">همه</button>
+      <button class="filter" data-audience="women" type="button">زنانه</button>
+      <button class="filter" data-audience="men" type="button">مردانه</button>
+      <button class="filter" data-audience="kids" type="button">بچگانه</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="section-head">
+    <div>
+      <h2>چه چیزهایی را پشتیبانی می‌کند؟</h2>
+      <span>بالاتنه، پایین‌تنه، عینک، کلاه، شال و اکسسوری</span>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <strong>تنظیم خودکار روی بدن</strong>
+      <span>نقاط شانه، باسن، چشم و گوش تشخیص داده می‌شود و لباس با همان زاویه می‌نشیند.</span>
+    </div>
+    <div class="feature">
+      <strong>برش دور بدن</strong>
+      <span>ماسک جداسازی بدن مانع می‌شود آستین یا دامن از دور بدن بیرون بزند.</span>
+    </div>
+    <div class="feature">
+      <strong>زنانه، مردانه، بچگانه</strong>
+      <span>تناسب عرض و قد لباس برای هر مخاطب جداگانه تنظیم شده است.</span>
+    </div>
+    <div class="feature">
+      <strong>حریم خصوصی کامل</strong>
+      <span>هیچ فریمی از دوربین ارسال نمی‌شود؛ عکس فقط با انتخاب خودت ذخیره می‌شود.</span>
+    </div>
+  </div>
+
+  <p class="note">
+    این نسخه نمایشی از کتابخانه برداری استفاده می‌کند تا بدون نیاز به عکس محصول، رفتار موتور را ببینید.
+    در افزونه وردپرس، تصویر واقعی هر محصول به‌عنوان روکش استفاده می‌شود و پس‌زمینه روشن آن خودکار حذف می‌گردد.
+  </p>
+</div>
+
+<!-- ================= مودال پروف ================= -->
+<div class="slp-modal" id="slp-modal" aria-hidden="true" data-type="upper" data-audience="women">
+  <div class="slp-modal__backdrop" data-slp-close></div>
+
+  <div class="slp-panel" role="dialog" aria-modal="true" aria-labelledby="slp-modal-title">
+    <header class="slp-panel__bar">
+      <div class="slp-panel__brand">
+        <img src="./assets/img/brand-icon.svg" alt="" width="28" height="28">
+        <div>
+          <strong id="slp-modal-title">صبا لایو پروف</strong>
+          <span data-i18n="brand_sub">پروف مجازی با دوربین زنده</span>
+        </div>
+      </div>
+      <div class="slp-panel__tools">
+        <button type="button" class="slp-lang" data-slp-lang title="تغییر زبان">EN</button>
+        <button type="button" class="slp-iconbtn" data-slp-close data-i18n-aria="close" aria-label="بستن">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="slp-step" data-step="consent">
+      <div class="slp-consent" data-slp-drop-photo>
+        <div class="slp-consent__art"><img src="./assets/img/brand-icon.svg" alt="" width="76" height="76"></div>
+        <h2 data-i18n="consent_title">با دوربینت پرو کن</h2>
+        <p class="slp-consent__product" data-slp-product-name></p>
+        <p class="slp-consent__privacy" data-i18n="privacy" data-slp-privacy>دوربین فقط برای پیش‌نمایش روی گوشی خودت اجرا می‌شود. هیچ عکس یا ویدیویی ارسال یا ذخیره نمی‌شود.</p>
+
+        <button type="button" class="slp-btn slp-btn--primary" data-slp-start data-i18n="start_camera">روشن کردن دوربین</button>
+        <button type="button" class="slp-btn slp-btn--ghost" data-slp-upload data-i18n="use_photo">استفاده از عکس</button>
+        <input type="file" accept="image/*" hidden data-slp-file>
+
+        <button type="button" class="slp-btn slp-btn--ghost" data-slp-garment data-i18n="own_garment_open">انتخاب تصویر لباس</button>
+        <input type="file" accept="image/*" hidden data-slp-garment-file>
+
+        <p class="slp-consent__drop" data-i18n="drop_photo">عکس را همین‌جا رها کن</p>
+
+        <button type="button" class="slp-btn slp-btn--text" data-slp-close data-i18n="later">فعلاً نه</button>
+
+        <p class="slp-consent__badge" data-i18n="onsite">پردازش روی گوشی خودت — هیچ عکسی ارسال نمی‌شود</p>
+      </div>
+    </section>
+
+    <section class="slp-step" data-step="stage">
+      <div class="slp-stage">
+        <canvas class="slp-stage__canvas" data-slp-canvas></canvas>
+
+        <div class="slp-stage__loading" data-slp-loading>
+          <div class="slp-spinner" aria-hidden="true"></div>
+          <p data-i18n="loading" data-slp-loading-text>موتور پروف آماده می‌شود…</p>
+          <div class="slp-progress"><span data-slp-progress></span></div>
+        </div>
+
+        <div class="slp-stage__hint" data-slp-hint data-i18n="align">کمی عقب برو تا شانه‌هایت داخل کادر باشد.</div>
+
+        <div class="slp-stage__chips">
+          <span class="slp-chip slp-chip--live" data-slp-status>در حال جست‌وجوی بدن…</span>
+          <span class="slp-chip" data-slp-audience-chip></span>
+        </div>
+
+        <div class="slp-stage__zoom">
+          <button type="button" class="slp-zoom__btn" data-slp-zoom-out aria-label="کوچک‌تر">−</button>
+          <button type="button" class="slp-zoom__btn" data-slp-zoom-in aria-label="بزرگ‌تر">+</button>
+        </div>
+      </div>
+
+      <div class="slp-toolbar">
+        <button type="button" class="slp-tool" data-slp-flip>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="3.2"/></svg>
+          <span data-i18n="flip">چرخش دوربین</span>
+        </button>
+
+        <button type="button" class="slp-shutter" data-slp-capture aria-label="گرفتن عکس"><span></span></button>
+
+        <button type="button" class="slp-tool" data-slp-upload-stage>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m21 16-5-5-9 9"/></svg>
+          <span data-i18n="photo">عکس</span>
+        </button>
+      </div>
+
+      <button type="button" class="slp-adjust-toggle" data-slp-sheet-open>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="8" cy="17" r="2" fill="currentColor" stroke="none"/></svg>
+        <span data-i18n="adjust_short">تنظیم</span>
+      </button>
+
+      <div class="slp-sheet" data-slp-sheet hidden>
+        <div class="slp-sheet__head">
+          <strong data-i18n="adjust">تنظیم دقیق</strong>
+          <button type="button" class="slp-iconbtn" data-slp-sheet-close aria-label="بستن">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+
+        <label class="slp-range"><span data-i18n="scale">عرض</span><input type="range" min="-40" max="60" step="1" value="0" data-slp-range="scale"></label>
+        <label class="slp-range"><span data-i18n="move_y">بالا/پایین</span><input type="range" min="-40" max="40" step="1" value="0" data-slp-range="offsetY"></label>
+        <label class="slp-range"><span data-i18n="move_x">چپ/راست</span><input type="range" min="-40" max="40" step="1" value="0" data-slp-range="offsetX"></label>
+        <label class="slp-range"><span data-i18n="opacity">شفافیت</span><input type="range" min="50" max="100" step="1" value="98" data-slp-range="opacity"></label>
+
+        <div class="slp-sheet__row" data-slp-audience-row>
+          <span data-i18n="audience">مخاطب</span>
+          <div class="slp-seg" data-slp-audience>
+            <button type="button" data-value="women" data-i18n="women">زنانه</button>
+            <button type="button" data-value="men" data-i18n="men">مردانه</button>
+            <button type="button" data-value="kids" data-i18n="kids">بچگانه</button>
+          </div>
+        </div>
+
+        <div class="slp-sheet__row" data-slp-colors-row hidden>
+          <span data-i18n="color">رنگ</span>
+          <div class="slp-colors" data-slp-colors></div>
+        </div>
+
+        <div class="slp-sheet__row" data-slp-zone-row hidden>
+          <span data-i18n="garment_zone">نوع لباس</span>
+          <select class="slp-select" data-slp-zone>
+            <option value="upper" data-i18n="zone_upper">بالاتنه</option>
+            <option value="outerwear" data-i18n="zone_outerwear">بالاپوش</option>
+            <option value="full" data-i18n="zone_full">یکسره</option>
+            <option value="lower" data-i18n="zone_lower">پایین‌تنه</option>
+            <option value="eyewear" data-i18n="zone_eyewear">عینک</option>
+            <option value="headwear" data-i18n="zone_headwear">کلاه</option>
+            <option value="shawl" data-i18n="zone_shawl">شال و روسری</option>
+            <option value="neck" data-i18n="zone_neck">شال گردن</option>
+            <option value="necklace" data-i18n="zone_necklace">گردنبند</option>
+            <option value="waist" data-i18n="zone_waist">کمربند</option>
+            <option value="footwear" data-i18n="zone_footwear">کفش</option>
+            <option value="bag" data-i18n="zone_bag">کیف</option>
+          </select>
+        </div>
+
+        <div class="slp-garment-drop" data-slp-drop-garment>
+          <button type="button" class="slp-btn slp-btn--ghost" data-slp-garment data-i18n="change_garment">تعویض لباس</button>
+          <span data-i18n="own_garment_hint">تصویر لباس را از گالری انتخاب کن؛ پس‌زمینه روشن خودکار حذف می‌شود.</span>
+        </div>
+
+        <button type="button" class="slp-btn slp-btn--text" data-slp-reset data-i18n="reset">بازگشت به تنظیم اولیه</button>
+      </div>
+    </section>
+
+    <section class="slp-step" data-step="result">
+      <div class="slp-result">
+        <img class="slp-result__img" data-slp-result alt="نتیجه پروف">
+        <div class="slp-result__actions">
+          <button type="button" class="slp-btn slp-btn--primary" data-slp-retake data-i18n="retake">عکس دوباره</button>
+          <a class="slp-btn slp-btn--ghost" data-slp-download download="saba-proof.jpg" data-i18n="save">ذخیره عکس</a>
+          <button type="button" class="slp-btn slp-btn--ghost" data-slp-share data-i18n="share">اشتراک‌گذاری</button>
+        </div>
+        <p class="slp-result__note" data-i18n="result_note">این تصویر فقط روی گوشی تو ساخته شده است.</p>
+      </div>
+    </section>
+
+    <div class="slp-error" data-slp-error hidden>
+      <p data-slp-error-text></p>
+      <button type="button" class="slp-btn slp-btn--ghost" data-slp-retry data-i18n="retry">تلاش دوباره</button>
+    </div>
+  </div>
+</div>
+
+<script id="slp-config" type="application/json">
+{
+  "lang": "fa",
+  "dir": "rtl",
+  "brand": { "name": "صبا لایو پروف", "icon": "./assets/img/brand-icon.svg" },
+  "ui": {
+    "allowUpload": true,
+    "allowUserGarment": true,
+    "captureDownload": true,
+    "showAudience": true,
+    "showType": true,
+    "mirror": true,
+    "watermark": "صبا لایو پروف"
+  },
+  "engine": {
+    "tasksVisionUrl": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
+    "wasmBase": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm",
+    "modelBase": "",
+    "segModel": "https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite",
+    "poseModel": "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/latest/pose_landmarker_lite.task",
+    "minConfidence": 0.55,
+    "smoothing": 0.42
+  },
+  "mode": "library"
+}
+</script>
+
+<script type="module" src="./assets/js/app.js"></script>
+
+<script type="module">
+  import { GARMENTS, svgDataUrl } from './assets/js/garments.js';
+
+  const zoneFa = {
+    upper: 'بالاتنه',
+    outerwear: 'بالاپوش',
+    full: 'یکسره',
+    lower: 'پایین‌تنه',
+    eyewear: 'عینک',
+    headwear: 'کلاه',
+    shawl: 'شال',
+    neck: 'شال گردن',
+    necklace: 'گردنبند',
+    waist: 'کمربند',
+    footwear: 'کفش',
+    bag: 'کیف',
+  };
+
+  const grid = document.getElementById('grid');
+  let filter = 'all';
+
+  /** ساخت کارت‌های کتابخانه بر اساس فیلتر مخاطب */
+  function renderGrid() {
+    grid.innerHTML = '';
+
+    // کارت «لباس خودم» همیشه اول فهرست می‌آید تا کاربر بتواند تصویر لباس خودش را بیاورد.
+    const own = document.createElement('button');
+    own.type = 'button';
+    own.className = 'item item--own';
+    own.innerHTML = `
+      <span class="item__media item__media--own">
+        <svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4m0 0L8 8m4-4 4 4"/>
+          <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+        </svg>
+      </span>
+      <span class="item__name">عکس لباس خودم</span>
+      <span class="item__cta">بارگذاری کن ←</span>
+    `;
+    own.addEventListener('click', () => {
+      if (window.SabaProof) {
+        window.SabaProof.openCustom('upper');
+      }
+    });
+    grid.appendChild(own);
+
+    GARMENTS.filter((g) => filter === 'all' || g.audiences.includes(filter)).forEach((g) => {
+      const color = g.palette[0];
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'item';
+      button.innerHTML = `
+        <span class="item__media">
+          <span class="item__zone">${zoneFa[g.zone] || ''}</span>
+          <img src="${svgDataUrl(g, color)}" alt="${g.nameFa}" loading="lazy">
+        </span>
+        <span class="item__name">${g.nameFa}</span>
+        <span class="item__cta">پروف کن ←</span>
+      `;
+      button.addEventListener('click', () => {
+        if (window.SabaProof) {
+          window.SabaProof.openGarment(g.id, color, filter === 'all' ? g.audiences[0] : filter);
+        }
+      });
+      grid.appendChild(button);
+    });
+  }
+
+  document.getElementById('filters').addEventListener('click', (event) => {
+    const button = event.target.closest('.filter');
+    if (!button) return;
+
+    document.querySelectorAll('.filter').forEach((node) => node.classList.toggle('is-active', node === button));
+    filter = button.dataset.audience;
+    renderGrid();
+  });
+
+  document.getElementById('start-random').addEventListener('click', () => {
+    const first = GARMENTS[0];
+    if (window.SabaProof) {
+      window.SabaProof.openGarment(first.id, first.palette[0], 'women');
+    }
+  });
+
+  // تغییر زبان صفحه فرود
+  const langBtn = document.getElementById('lang');
+  const heroTitle = document.getElementById('hero-title');
+  const heroSub = document.getElementById('hero-sub');
+
+  langBtn.addEventListener('click', () => {
+    const isFa = document.documentElement.lang.startsWith('fa');
+    const next = isFa ? 'en' : 'fa';
+
+    document.documentElement.lang = next === 'en' ? 'en' : 'fa-IR';
+    document.documentElement.dir = next === 'en' ? 'ltr' : 'rtl';
+    document.cookie = `slp_lang=${next};path=/;max-age=31536000;samesite=lax`;
+
+    heroTitle.textContent = next === 'en' ? 'Saba Live Proof' : 'صبا لایو پروف';
+    heroSub.innerHTML = next === 'en'
+      ? 'See the garment on you with your phone camera — before you buy.<br>Everything runs on your device, nothing is uploaded.'
+      : 'لباس را با دوربین گوشی روی خودت ببین — قبل از خرید.<br>پردازش کاملاً روی دستگاه، بدون ارسال هیچ عکسی.';
+    langBtn.textContent = next === 'en' ? 'فا' : 'EN';
+  });
+
+  // نصب اپلیکیشن (PWA)
+  let installEvent = null;
+  const installBtn = document.getElementById('install');
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    installEvent = event;
+    installBtn.hidden = false;
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!installEvent) return;
+    installEvent.prompt();
+    await installEvent.userChoice;
+    installEvent = null;
+    installBtn.hidden = true;
+  });
+
+  // ثبت سرویس‌ورکر برای کار آفلاین پوسته
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  renderGrid();
+</script>
+</body>
+</html>

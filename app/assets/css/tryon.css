@@ -1,0 +1,989 @@
+/**
+ * استایل برنامه پروف — نسخه ۱.۰
+ * هویت بصری: گرادیان بنفش #8e24aa تا آبی #4fc3f7، گوشه‌های نرم، پس‌زمینه تیره صحنه.
+ */
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------- دکمه درون‌خطی فروشگاه ---------- */
+
+.slp-cta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 14px 0 6px;
+}
+
+.slp-cta__btn {
+  --slp-accent: #8e24aa;
+  --slp-accent-2: #4fc3f7;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: calc(var(--slp-radius, 18px) * 0.8);
+  background: linear-gradient(135deg, var(--slp-accent), var(--slp-accent-2));
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px -8px rgba(142, 36, 170, 0.7);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.slp-cta__btn:hover,
+.slp-cta__btn:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -8px rgba(142, 36, 170, 0.8);
+}
+
+.slp-cta__btn:active {
+  transform: translateY(0);
+}
+
+.slp-cta__icon {
+  display: inline-flex;
+}
+
+.slp-cta__teaser {
+  font-size: 12px;
+  color: var(--slp-muted, #6b6472);
+}
+
+.slp-cta__badge {
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #f3e5f5;
+  color: #6a1b9a;
+}
+
+/* دکمه شناور */
+
+.slp-fab {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 99990;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 99px;
+  background: linear-gradient(135deg, var(--slp-accent, #8e24aa), var(--slp-accent-2, #4fc3f7));
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 14px 30px -10px rgba(142, 36, 170, 0.85);
+}
+
+/* نوار چسبیده موبایل */
+
+.slp-sticky {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 99990;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid #eee6f3;
+  display: none;
+}
+
+.slp-sticky__btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: 0;
+  border-radius: var(--slp-radius, 18px);
+  background: linear-gradient(135deg, var(--slp-accent, #8e24aa), var(--slp-accent-2, #4fc3f7));
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 782px) {
+  .slp-sticky {
+    display: block;
+  }
+}
+
+/* ---------- مودال ---------- */
+
+.slp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+}
+
+.slp-modal.is-open {
+  display: flex;
+}
+
+.slp-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 6, 16, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.slp-panel {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: min(900px, calc(100vh - 40px));
+  display: flex;
+  flex-direction: column;
+  background: #140f1c;
+  color: #f5f2f8;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+  animation: slp-rise 0.28s ease;
+}
+
+@keyframes slp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+
+body.slp-locked {
+  overflow: hidden;
+}
+
+/* سرصفحه پنل */
+
+.slp-panel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: linear-gradient(120deg, rgba(142, 36, 170, 0.28), rgba(79, 195, 247, 0.14));
+}
+
+.slp-panel__brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.slp-panel__brand img {
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.slp-panel__brand strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.slp-panel__brand span {
+  display: block;
+  font-size: 11px;
+  color: rgba(245, 242, 248, 0.65);
+}
+
+.slp-panel__tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slp-lang {
+  min-width: 40px;
+  height: 32px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slp-iconbtn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* گام‌ها */
+
+.slp-step {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.slp-step.is-active {
+  display: flex;
+}
+
+/* ---------- گام رضایت ---------- */
+
+.slp-consent {
+  padding: 26px 22px 28px;
+  text-align: center;
+  overflow-y: auto;
+}
+
+.slp-consent__art img {
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  box-shadow: 0 18px 40px -16px rgba(142, 36, 170, 0.95);
+}
+
+.slp-consent h2 {
+  font-size: 20px;
+  margin: 14px 0 4px;
+  color: #fff;
+}
+
+.slp-consent__product {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: rgba(245, 242, 248, 0.7);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.slp-consent__privacy {
+  font-size: 12px;
+  line-height: 1.9;
+  color: rgba(245, 242, 248, 0.68);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 0 0 16px;
+  text-align: start;
+}
+
+.slp-consent__badge {
+  margin: 16px 0 0;
+  font-size: 11px;
+  color: #7fe0b0;
+}
+
+.slp-consent__type {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: rgba(245, 242, 248, 0.45);
+}
+
+/* دکمه‌ها */
+
+.slp-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.slp-btn + .slp-btn {
+  margin-top: 8px;
+}
+
+.slp-btn--primary {
+  background: linear-gradient(135deg, var(--slp-accent, #8e24aa), var(--slp-accent-2, #4fc3f7));
+  color: #fff;
+  box-shadow: 0 12px 26px -12px rgba(142, 36, 170, 0.9);
+}
+
+.slp-btn--primary:active {
+  transform: scale(0.99);
+}
+
+.slp-btn--ghost {
+  background: rgba(255, 255, 255, 0.09);
+  color: #f5f2f8;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.slp-btn--text {
+  background: transparent;
+  color: rgba(245, 242, 248, 0.6);
+  font-weight: 500;
+}
+
+/* ---------- گام صحنه ---------- */
+
+.slp-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #08050c;
+  overflow: hidden;
+}
+
+.slp-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  touch-action: none;
+}
+
+.slp-stage__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(8, 5, 12, 0.86);
+  transition: opacity 0.35s ease;
+  z-index: 3;
+}
+
+.slp-stage__loading.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slp-spinner {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.14);
+  border-top-color: var(--slp-accent-2, #4fc3f7);
+  animation: slp-spin 0.9s linear infinite;
+}
+
+@keyframes slp-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.slp-stage__loading p {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(245, 242, 248, 0.75);
+}
+
+.slp-progress {
+  width: 160px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.slp-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--slp-accent), var(--slp-accent-2));
+  transition: width 0.3s ease;
+}
+
+.slp-stage__hint {
+  position: absolute;
+  inset-block-end: 74px;
+  inset-inline: 16px;
+  z-index: 2;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(8, 5, 12, 0.62);
+  backdrop-filter: blur(8px);
+  font-size: 11.5px;
+  line-height: 1.7;
+  color: rgba(245, 242, 248, 0.9);
+  text-align: center;
+}
+
+.slp-stage__chips {
+  position: absolute;
+  inset-block-start: 12px;
+  inset-inline: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.slp-chip {
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: rgba(8, 5, 12, 0.6);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  color: rgba(245, 242, 248, 0.85);
+}
+
+.slp-chip--live::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5470;
+  margin-inline-end: 6px;
+  vertical-align: 1px;
+}
+
+.slp-chip.is-live::before {
+  background: #2ee59d;
+  animation: slp-pulse 1.6s infinite;
+}
+
+@keyframes slp-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.slp-stage__zoom {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2;
+}
+
+.slp-zoom__btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 5, 12, 0.55);
+  color: #fff;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* نوار ابزار */
+
+.slp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+  background: #100b18;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.slp-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 62px;
+  border: 0;
+  background: transparent;
+  color: rgba(245, 242, 248, 0.7);
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.slp-shutter {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.slp-shutter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--slp-accent, #8e24aa), var(--slp-accent-2, #4fc3f7));
+}
+
+.slp-adjust-toggle {
+  position: absolute;
+  inset-block-end: 16px;
+  inset-inline-start: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 5, 12, 0.6);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* برگه تنظیم */
+
+.slp-sheet {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 6;
+  background: rgba(16, 11, 24, 0.97);
+  backdrop-filter: blur(14px);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 14px 18px calc(16px + env(safe-area-inset-bottom));
+  max-height: 72%;
+  overflow-y: auto;
+  box-shadow: 0 -18px 40px -20px rgba(0, 0, 0, 0.9);
+}
+
+.slp-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.slp-sheet__head strong {
+  font-size: 13px;
+}
+
+.slp-range {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 9px 0;
+  font-size: 11.5px;
+  color: rgba(245, 242, 248, 0.8);
+}
+
+.slp-range input[type='range'] {
+  width: 100%;
+  accent-color: var(--slp-accent-2, #4fc3f7);
+}
+
+.slp-sheet__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 6px;
+  font-size: 11.5px;
+  color: rgba(245, 242, 248, 0.8);
+}
+
+.slp-seg {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 99px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.slp-seg button {
+  border: 0;
+  background: transparent;
+  color: rgba(245, 242, 248, 0.72);
+  font-family: inherit;
+  font-size: 11px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.slp-seg button.is-active {
+  background: linear-gradient(135deg, var(--slp-accent), var(--slp-accent-2));
+  color: #fff;
+  font-weight: 700;
+}
+
+.slp-colors {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.slp-color {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: var(--swatch);
+  cursor: pointer;
+}
+
+.slp-color.is-active {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(79, 195, 247, 0.55);
+}
+
+/* ---------- بارگذاری تصویر توسط کاربر ---------- */
+
+/* ناحیه راهنمای رها کردن عکس در گام رضایت */
+.slp-consent__drop {
+  margin: 4px 0 12px;
+  padding: 9px 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  font-size: 11px;
+  color: rgba(245, 242, 248, 0.55);
+  text-align: center;
+}
+
+/* ناحیه رها کردن تصویر لباس در شیت تنظیمات */
+.slp-garment-drop {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 10px;
+  padding: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.slp-garment-drop span {
+  font-size: 10.5px;
+  line-height: 1.8;
+  color: rgba(245, 242, 248, 0.55);
+  text-align: center;
+}
+
+/* کشیدن فایل روی ناحیه مجاز */
+.is-dragover {
+  border-color: var(--slp-accent-2, #4fc3f7);
+  background: rgba(79, 195, 247, 0.14);
+}
+
+/* انتخاب نوع پوشاک برای تصویر بارگذاری‌شده */
+.slp-select {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f5f2f8;
+  font-family: inherit;
+  font-size: 11.5px;
+}
+
+.slp-select option {
+  color: #1b1620;
+  background: #fff;
+}
+
+/* ---------- گام نتیجه ---------- */
+
+.slp-result {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.slp-result__img {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #08050c;
+}
+
+.slp-result__actions {
+  display: grid;
+  gap: 8px;
+}
+
+.slp-result__note {
+  margin: 0;
+  text-align: center;
+  font-size: 11px;
+  color: rgba(245, 242, 248, 0.5);
+}
+
+/* ---------- خطا ---------- */
+
+.slp-error {
+  position: absolute;
+  inset-block-end: 92px;
+  inset-inline: 16px;
+  z-index: 8;
+  background: rgba(120, 20, 40, 0.95);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.slp-error p {
+  margin: 0 0 8px;
+}
+
+/* ---------- پیام کوتاه ---------- */
+
+.slp-toast {
+  position: fixed;
+  inset-block-end: 26px;
+  inset-inline: 0;
+  margin: auto;
+  width: max-content;
+  max-width: 84vw;
+  z-index: 1000000;
+  padding: 10px 18px;
+  border-radius: 99px;
+  background: rgba(20, 15, 28, 0.95);
+  color: #fff;
+  font-size: 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.slp-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- صفحه اپلیکیشن (شورت‌کد) ---------- */
+
+.slp-app {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 18px 16px 40px;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+}
+
+.slp-app__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(142, 36, 170, 0.12), rgba(79, 195, 247, 0.12));
+  margin-bottom: 18px;
+}
+
+/* دعوت به پروف آزاد (بدون انتخاب محصول) */
+.slp-app__lead {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.9;
+  color: #6b6472;
+}
+
+.slp-app__custom {
+  max-width: 340px;
+  margin-bottom: 22px;
+}
+
+.slp-app__head img {
+  border-radius: 12px;
+}
+
+.slp-app__head strong {
+  display: block;
+  font-size: 17px;
+}
+
+.slp-app__head span {
+  font-size: 12px;
+  color: #6b6472;
+}
+
+.slp-app__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.slp-card {
+  border: 1px solid #eee6f3;
+  border-radius: 16px;
+  background: #fff;
+  padding: 8px;
+  text-align: start;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.slp-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -18px rgba(142, 36, 170, 0.8);
+}
+
+.slp-card__media {
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background: #faf7fc;
+  overflow: hidden;
+}
+
+.slp-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slp-card__name {
+  display: block;
+  font-size: 12px;
+  margin: 8px 2px 2px;
+  color: #1b1620;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slp-card__cta {
+  display: block;
+  font-size: 11px;
+  color: #8e24aa;
+  margin: 0 2px 4px;
+}
+
+/* ---------- موبایل ---------- */
+
+@media (max-width: 600px) {
+  .slp-modal {
+    padding: 0;
+  }
+
+  .slp-panel {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+  }
+
+  .slp-consent {
+    padding: 22px 18px 26px;
+  }
+
+  .slp-result {
+    padding: 12px;
+  }
+}
+
+/* ---------- احترام به کاهش حرکت ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .slp-panel,
+  .slp-cta__btn,
+  .slp-card {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---------- تکمیل‌های کوچک ---------- */
+
+/* پیام راهنمای مدیر وقتی شورت‌کد شناسه محصول ندارد. */
+.slp-admin-hint {
+  padding: 10px 12px;
+  border: 1px dashed rgba(142, 36, 170, 0.45);
+  border-radius: 10px;
+  background: rgba(142, 36, 170, 0.06);
+  color: #4a1259;
+  font-size: 13px;
+}
+
+.slp-admin-hint code {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* حالت خالی صفحه اپلیکیشن. */
+.slp-app__empty {
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(142, 36, 170, 0.07);
+  color: #4a1259;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- دکمه تزریق‌شده در قالب‌های سفارشی ---------- */
+
+.slp-cta--injected {
+  margin: 14px 0 10px;
+  clear: both;
+}
+
+.slp-cta--injected .slp-cta__btn {
+  width: 100%;
+  justify-content: center;
+}
+
+.slp-cta--fallback-fixed {
+  position: fixed;
+  inset-inline: 16px;
+  bottom: 84px;
+  z-index: 99990;
+  margin: 0;
+}
+
+.slp-cta--fallback-fixed .slp-cta__btn {
+  width: 100%;
+  justify-content: center;
+  box-shadow: 0 12px 28px rgba(20, 10, 30, 0.32);
+}

@@ -1,0 +1,34 @@
+{
+  "name": "صبا لایو پروف — پرو مجازی",
+  "short_name": "صبا پروف",
+  "description": "پرو مجازی لباس، عینک، کلاه و شال با دوربین زنده. پردازش کاملاً روی دستگاه.",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fdfbff",
+  "theme_color": "#8e24aa",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "./assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
